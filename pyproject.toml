@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+requires = ["maturin>=1.16,<2.0"]
+build-backend = "maturin"
 
 [project]
 name = "hashsearch"
-version = "0.1.0"
+version = "0.2.0"
 description = "Perceptual hashing and exact Hamming-radius search"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,14 +13,16 @@ authors = [{ name = "Hari Murali" }]
 dependencies = ["numpy>=2", "opencv-python-headless>=4.8"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "maturin"]
 bench = ["scikit-image"]
 
 [project.scripts]
 hashsearch = "hashsearch.__main__:main"
 
-[tool.setuptools]
-packages = ["hashsearch"]
+[tool.maturin]
+module-name = "hashsearch._core"
+python-source = "."
+features = ["pyo3/extension-module"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

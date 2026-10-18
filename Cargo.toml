@@ -1,0 +1,13 @@
+[package]
+name = "hashsearch_rs"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30.1", features = ["extension-module"] }
+rayon = "1.10"
+memmap2 = "0.9"
