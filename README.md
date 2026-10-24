@@ -65,3 +65,11 @@ Norouzi, Punjani and Fleet, "Fast Search in Hamming Space with Multi-Index Hashi
 ## License
 
 MIT
+
+## Rust Native Engine (`v0.2`)
+
+`hashsearch._core` provides a native Rust extension (PyO3 + Maturin) for high-throughput exact Hamming search:
+
+- **Hardware `POPCNT`**: Uses `u64::count_ones()` over contiguous `u64` slices.
+- **Multi-core Batching**: `query_batch()` releases the Python GIL and parallelizes queries across CPU cores with `rayon`.
+- **Zero-Copy `mmap` Persistence**: `save()` and `load_mmap()` persist raw 64-bit hash arrays to disk for near-instant startup on 10M+ image indexes.
