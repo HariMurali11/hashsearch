@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hashsearch"
+version = "0.1.0"
+description = "Perceptual hashing and exact Hamming-radius search"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Hari Murali" }]
+dependencies = ["numpy>=2", "opencv-python-headless>=4.8"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+bench = ["scikit-image"]
+
+[project.scripts]
+hashsearch = "hashsearch.__main__:main"
+
+[tool.setuptools]
+packages = ["hashsearch"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
