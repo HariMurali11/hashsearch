@@ -41,12 +41,16 @@ impl RustHammingIndex {
     }
 
     fn save(&self, path: &str) -> PyResult<()> {
-        let mut file = File::create(path).map_err(|e| PyIOError::new_err(e.to_string()))?;
+        // Write to a temporary file first: `path` may be the file this index is mapped from.
+        let tmp = format!("{path}.tmp");
+        let mut file = File::create(&tmp).map_err(|e| PyIOError::new_err(e.to_string()))?;
         let slice = self.storage.as_u64_slice();
         let bytes = unsafe {
             std::slice::from_raw_parts(slice.as_ptr() as *const u8, std::mem::size_of_val(slice))
         };
-        file.write_all(bytes).map_err(|e| PyIOError::new_err(e.to_string()))
+        file.write_all(bytes).map_err(|e| PyIOError::new_err(e.to_string()))?;
+        drop(file);
+        std::fs::rename(&tmp, path).map_err(|e| PyIOError::new_err(e.to_string()))
     }
 
     #[staticmethod]

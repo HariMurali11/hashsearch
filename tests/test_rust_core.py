@@ -25,3 +25,14 @@ def test_rust_index_mmap_roundtrip(tmp_path: Path) -> None:
     loaded = RustHammingIndex.load_mmap(path)
     assert len(loaded) == 3
     assert loaded.query(0xDEADBEEF, 0) == [(2, 0)]
+
+
+def test_resave_does_not_destroy_index(tmp_path: Path) -> None:
+    path = tmp_path / "hashes.bin"
+    RustHammingIndex([1, 2, 3]).save(str(path))
+    loaded = RustHammingIndex.load_mmap(str(path))
+    try:
+        loaded.save(str(path))
+    except OSError:
+        pass  # Windows may refuse to replace a mapped file; the original stays intact
+    assert path.stat().st_size == 24
